@@ -1,0 +1,480 @@
+/* styles.css — Wordwell's look: a deep well at night, lit letters in gold. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a1626 0%, #0d2036 55%, #081120 100%);
+  color: #e8eef4;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 18px 20px;
+}
+
+/* ---- header ---- */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 2px 12px;
+  border-bottom: 1px solid #1e3a52;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #f2c14e;
+}
+
+.title-block h1 .pick {
+  color: #e8eef4;
+}
+
+.title-block p {
+  margin: 2px 0 0;
+  color: #9db4c6;
+  font-size: 13px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: 1px solid #2b4a63;
+  background: #12283d;
+  color: #e8eef4;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #1a3a55; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary {
+  background: #f2b544;
+  border-color: #f2b544;
+  color: #241a05;
+  font-weight: 700;
+}
+
+/* ---- twist banner (visible on every screen, including screenshots) ---- */
+
+.twist-banner {
+  margin-top: 12px;
+  border: 1px solid #f2b544;
+  background: rgba(242, 181, 68, 0.1);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #ffe1a8;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---- layout ---- */
+
+main {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.panel {
+  background: rgba(13, 32, 54, 0.72);
+  border: 1px solid #1e3a52;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9db4c6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel h2 .value { color: #f2c14e; letter-spacing: 0; text-transform: none; font-size: 15px; }
+
+/* ---- HUD ---- */
+
+.hud {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hud .stat { font-size: 13px; color: #9db4c6; }
+.hud .stat b { color: #e8eef4; font-size: 17px; }
+.hud .stat .big { color: #f2c14e; font-size: 22px; }
+
+.round-dots { display: flex; gap: 6px; align-items: center; }
+.round-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid #2b4a63;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #7e97ab;
+}
+.round-dot.done { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
+.round-dot.now { border-color: #f2b544; color: #f2c14e; font-weight: 700; }
+.round-dot.endless { width: 28px; border-radius: 12px; }
+
+/* ---- tiles ---- */
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 2px;
+  border-radius: 8px;
+  border: 2px solid #2b4a63;
+  background: #10283f;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8eef4;
+}
+
+.tile.hit { background: #2f7d4f; border-color: #57c785; color: #fff; }
+.tile.warm { background: #8a5a12; border-color: #f2a541; color: #ffe1a8; }
+.tile.miss { background: #1a2c3f; border-color: #24394e; color: #5f7a90; }
+.tile.typing { border-color: #f2c14e; }
+.tile.empty { border-style: dashed; opacity: 0.55; }
+.tile.cursor { box-shadow: 0 0 0 2px #f2c14e inset; }
+.tile.well-slot { width: 46px; height: 46px; font-size: 24px; }
+.tile.well-slot.buried { background: #0a1a2c; color: #54708a; }
+.tile.well-slot.warm { background: #8a5a12; border-color: #f2a541; color: #ffe1a8; box-shadow: 0 0 14px rgba(242, 165, 65, 0.55); }
+.tile.well-slot.hit { background: #2f7d4f; border-color: #57c785; color: #fff; box-shadow: 0 0 14px rgba(87, 199, 133, 0.55); }
+
+/* ---- guess list ---- */
+
+#guess-list { min-height: 132px; max-height: 264px; overflow-y: auto; }
+
+.guess-empty { color: #7e97ab; padding: 8px 2px; font-size: 14px; }
+
+.guess-row {
+  display: flex;
+  align-items: center;
+  margin: 3px 0;
+}
+
+.guess-note {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #9db4c6;
+  white-space: nowrap;
+}
+
+#current-word { margin: 10px 0 4px; }
+
+/* ---- message bar ---- */
+
+#message-bar {
+  min-height: 34px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #10283f;
+  border: 1px solid #1e3a52;
+  font-size: 14px;
+  color: #c8d8e4;
+}
+
+#message-bar[data-kind="good"] { border-color: #2f7d4f; color: #b8e6c8; }
+#message-bar[data-kind="bad"] { border-color: #8a3a2d; color: #f0b8ac; }
+
+/* ---- keyboard ---- */
+
+#keyboard { margin-top: 12px; }
+.key-row { display: flex; justify-content: center; gap: 5px; margin: 5px 0; }
+.key {
+  min-width: 38px;
+  height: 44px;
+  border: 1px solid #2b4a63;
+  border-radius: 7px;
+  background: #1a3a55;
+  color: #e8eef4;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 6px;
+}
+.key:hover { background: #24506f; }
+.key.hit { background: #2f7d4f; border-color: #57c785; }
+.key.warm { background: #8a5a12; border-color: #f2a541; }
+.key.miss { background: #16283a; color: #54708a; }
+.key.wide { min-width: 64px; }
+.key.enter { background: #f2b544; border-color: #f2b544; color: #241a05; min-width: 92px; }
+
+/* ---- the well ---- */
+
+.well-shaft {
+  border: 2px solid #2b4a63;
+  border-radius: 0 0 60px 60px;
+  background: linear-gradient(180deg, #0a1a2c 0%, #0d2438 70%, #123049 100%);
+  padding: 16px 12px 18px;
+  text-align: center;
+  position: relative;
+}
+
+.well-shaft .well-top {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #54708a;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#well-slots { display: flex; justify-content: center; flex-wrap: wrap; }
+#well-slots.well-slots-long .tile.well-slot { width: 38px; height: 38px; font-size: 20px; }
+
+#well-status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #c8d8e4;
+  min-height: 20px;
+}
+
+#well-status.ready { color: #f2c14e; font-weight: 700; }
+
+.well-side {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.collected-label { font-size: 13px; color: #9db4c6; margin-bottom: 6px; }
+
+#collected-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.letter-chip {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid #24394e;
+  color: #54708a;
+  background: #0e2236;
+}
+
+.letter-chip.found { background: #2f7d4f; border-color: #57c785; color: #fff; }
+/* Undug letters stay neutral on purpose: gold is reserved for letters
+ * already found, so the strip never leaks which letters the hidden
+ * word holds. */
+
+.tide-box {
+  text-align: center;
+  border: 1px solid #1e3a52;
+  border-radius: 10px;
+  padding: 8px 4px;
+  background: #0e2236;
+}
+
+.tide-gauge {
+  width: 22px;
+  height: 110px;
+  margin: 0 auto 6px;
+  border: 1px solid #2b4a63;
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+  background: #0a1a2c;
+  display: flex;
+  align-items: flex-end;
+}
+
+#tide-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #57b8d8, #2b7ea6);
+  transition: height 0.8s ease;
+}
+
+#tide-label { font-size: 11px; color: #9db4c6; }
+
+/* ---- heat meter ---- */
+
+.heat-block { margin-top: 14px; }
+
+.heat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#heat-label {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  min-width: 110px;
+}
+
+#heat-label[data-heat="cold"] { color: #7fb3d8; }
+#heat-label[data-heat="cool"] { color: #9fd8a8; }
+#heat-label[data-heat="warm"] { color: #f2c14e; }
+#heat-label[data-heat="hot"] { color: #f2a541; }
+#heat-label[data-heat="blazing"] { color: #ff7a3d; }
+
+#heat-bar {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: #0a1a2c;
+  border: 1px solid #24394e;
+  overflow: hidden;
+}
+
+.heat-fill { display: block; height: 100%; transition: width 0.4s ease; }
+.heat-1 { background: #7fb3d8; }
+.heat-2 { background: #9fd8a8; }
+.heat-3 { background: #f2c14e; }
+.heat-4 { background: #f2a541; }
+.heat-5 { background: linear-gradient(90deg, #f2a541, #ff7a3d); }
+
+#heat-hint { font-size: 13px; color: #9db4c6; margin-top: 6px; min-height: 18px; }
+
+.pickaxe-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+#pickaxe-count { font-size: 15px; color: #f2c14e; font-weight: 700; }
+#pickaxe-button { white-space: nowrap; }
+
+.pickaxe-note { font-size: 12px; color: #7e97ab; }
+
+/* ---- overlays ---- */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 12, 22, 0.78);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.overlay.open { display: flex; }
+
+.overlay-card {
+  width: 620px;
+  max-width: 92vw;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #10283f;
+  border: 1px solid #2b4a63;
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.overlay-card h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #f2c14e;
+}
+
+.overlay-card .tagline {
+  color: #9db4c6;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.overlay-card h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9db4c6;
+}
+
+.overlay-card p, .overlay-card li { font-size: 15px; line-height: 1.55; }
+.overlay-card ol, .overlay-card ul { margin: 6px 0; padding-left: 20px; }
+
+.twist {
+  border: 1px solid #f2b544;
+  background: rgba(242, 181, 68, 0.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #ffe1a8;
+  font-size: 15px;
+}
+
+.end-word {
+  font-size: 44px;
+  letter-spacing: 10px;
+  font-weight: 800;
+  color: #f2c14e;
+  text-align: center;
+  margin: 8px 0 4px;
+}
+
+.end-word-label { text-align: center; color: #9db4c6; font-size: 13px; }
+
+.break-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed #24394e;
+  font-size: 15px;
+}
+
+#end-total {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #e8eef4;
+}
+
+#end-hint { color: #9db4c6; font-size: 14px; }
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+
+footer {
+  margin-top: 14px;
+  text-align: center;
+  color: #54708a;
+  font-size: 12px;
+}
