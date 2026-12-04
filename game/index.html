@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordwell — Dig Words. Light the Well.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="title-block">
+        <h1><span class="pick">⛏</span> WORDWELL</h1>
+        <p>Dig words. Light the well. Spell the hidden word.</p>
+      </div>
+      <div class="header-buttons">
+        <button type="button" class="btn" id="music-button">♪ Music off</button>
+        <button type="button" class="btn" id="howto-button">How to play</button>
+      </div>
+    </header>
+
+    <div class="twist-banner">⛏ You can't guess the hidden word — dig other words to light its letters first.</div>
+
+    <main>
+      <section class="panel" aria-label="Digging board">
+        <h2>Dig here <span class="value" id="round-label">Round 1 of 3</span></h2>
+        <div class="hud">
+          <span class="stat">Score <b class="big" id="score-value">0</b></span>
+          <span class="stat" id="round-score">+0 this round</span>
+          <span class="round-dots" id="round-dots"></span>
+        </div>
+        <div id="guess-list" aria-live="polite"></div>
+        <div id="current-word" aria-label="Word you are typing"></div>
+        <div id="message-bar" data-kind="info" aria-live="polite"></div>
+        <div id="keyboard"></div>
+      </section>
+
+      <section class="panel" aria-label="The well">
+        <h2>The well <span class="value" id="pickaxe-count">⛏ × 2</span></h2>
+        <div class="well-shaft">
+          <div class="well-top">Hidden word sleeps below</div>
+          <div id="well-slots"></div>
+          <p id="well-status"></p>
+        </div>
+        <div class="well-side">
+          <div>
+            <div class="collected-label">Letters dug up (A–Z)</div>
+            <div id="collected-letters"></div>
+          </div>
+          <div class="tide-box">
+            <div class="tide-gauge"><span id="tide-fill"></span></div>
+            <div id="tide-label">Tide 0%</div>
+          </div>
+        </div>
+        <div class="heat-block">
+          <div class="heat-row">
+            <span id="heat-label">No dig yet</span>
+            <div id="heat-bar"><span class="heat-fill" style="width:0%"></span></div>
+          </div>
+          <div id="heat-hint">Dig a word to feel the heat.</div>
+        </div>
+        <div class="pickaxe-row">
+          <button type="button" class="btn primary" id="pickaxe-button">⛏ Pickaxe</button>
+          <span class="pickaxe-note">Reveals one buried letter. 2 per round. Unused pickaxes add to your score.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>No account, no network — every word lives in this page. Keyboard or mouse, your choice.</footer>
+  </div>
+
+  <div class="overlay" id="howto-overlay" role="dialog" aria-modal="true" aria-label="How to play">
+    <div class="overlay-card">
+      <h2>How to play Wordwell</h2>
+      <p class="tagline">A word hides at the bottom of the well. You dig it out — one real word at a time.</p>
+      <div class="twist">The twist: you can never guess the hidden word directly. Dig with other words first — every letter you share with the target lights up in the well. Light them all, then spell the word itself to win.</div>
+      <h3>How a round works</h3>
+      <ol>
+        <li>Type a real English word of the same length and press <b>DIG</b> (or Enter).</li>
+        <li><b>Green</b> = right letter, right place. <b>Amber</b> = letter is in the word, wrong place. <b>Grey</b> = not in the word.</li>
+        <li>Shared letters light up in the well — <b>✦</b> means dug up, a shown letter means its place is known.</li>
+        <li>When every letter is lit, the well is ready: type the hidden word itself to win.</li>
+      </ol>
+      <h3>Score, pickaxes and the tide</h3>
+      <ul>
+        <li>Fewer words and faster digging earn more points. Unused pickaxes add +150 each.</li>
+        <li><b>⛏ Pickaxe</b> (2 per round) reveals one buried letter and its place.</li>
+        <li>The <b>tide</b> rises with time and slowly shrinks your time bonus — but there is no way to lose. No countdown kills the game; relax and dig.</li>
+        <li>Clear 5, 6 and 7 letters to finish the campaign, then Endless mode grows the words to 8, 9 and 10 letters.</li>
+      </ul>
+      <h3>Controls</h3>
+      <p>Keyboard: type letters, <b>Backspace</b> to delete, <b>Enter</b> to dig — or click the on-screen keys. ♪ toggles the gentle ambient music.</p>
+      <div class="overlay-actions">
+        <button type="button" class="btn primary" id="howto-close">Start digging</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="roundend-overlay" role="dialog" aria-modal="true" aria-label="Round complete">
+    <div class="overlay-card">
+      <h2 id="end-title">Round 1 cleared!</h2>
+      <p class="end-word-label" id="end-word-label">The hidden word was</p>
+      <div class="end-word" id="end-word">LIGHT</div>
+      <div id="end-breakdown"></div>
+      <div id="end-total"></div>
+      <p id="end-hint"></p>
+      <div class="overlay-actions">
+        <button type="button" class="btn primary" id="next-button">Next round →</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
